@@ -6,7 +6,6 @@ import os
 # Import the new tools
 from tools.insight_tool import FileReaderTool, FileWriterTool
 
-# Reuse the same LLM configuration
 llm = LLM(
     model="gemini/gemini-2.5-flash",
     temperature=0.1,

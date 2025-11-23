@@ -5,7 +5,7 @@ from crewai import LLM
 import os
 
 llm = LLM(
-    model="gemini/gemini-2.5-flash",  # Note the "gemini/" prefix for LiteLLM
+    model="gemini/gemini-2.5-flash",
     temperature=0.1,
     api_key=os.getenv("GOOGLE_API_KEY")
 )
@@ -18,7 +18,7 @@ def create_evaluation_agent():
         You can handle multiple question types (MCQ, fill-in-the-blank, one-word)
         and provide fair, consistent evaluations with confidence scores.""",
         tools=[AnswerEvaluationTool()],
-        llm=llm,  # IMPORTANT: Add this
+        llm=llm,
         verbose=True,
         allow_delegation=False
     )

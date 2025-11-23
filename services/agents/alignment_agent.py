@@ -4,9 +4,8 @@ from tools.alignment_tool import AlignmentTool
 from crewai import LLM
 import os
 
-# Create LLM
 llm = LLM(
-    model="gemini/gemini-2.5-flash",  # Note the "gemini/" prefix for LiteLLM
+    model="gemini/gemini-2.5-flash",
     temperature=0.1,
     api_key=os.getenv("GOOGLE_API_KEY")
 )
@@ -19,7 +18,7 @@ def create_alignment_agent():
         Your specialty is detecting and correcting geometric distortions in scanned documents.
         You ensure that every student answer sheet is perfectly aligned with the template.""",
         tools=[AlignmentTool()],
-        llm=llm,  # IMPORTANT: Add this
+        llm=llm,
         verbose=True,
         allow_delegation=False
     )

@@ -2,7 +2,7 @@
 from crewai import Task
 import os
 
-# --- TASK 1: FOR THE TEACHER'S KEY ---
+# for teacher sheet
 
 def create_key_generation_task(agent, teacher_sheet_path, key_output_path):
     """
@@ -22,7 +22,7 @@ def create_key_generation_task(agent, teacher_sheet_path, key_output_path):
         expected_output=f"The master answer key, saved as a JSON file to '{key_output_path}'."
     )
 
-# --- TASK 2: FOR THE STUDENT'S SHEET ---
+# for student sheet
 
 def create_student_extraction_task(agent, student_sheet_path, student_output_path):
     """

@@ -22,7 +22,6 @@ class FileWriterTool(BaseTool):
 
     def _run(self, file_path: str, content: str) -> str:
         try:
-            # Ensure the directory exists
             os.makedirs(os.path.dirname(file_path), exist_ok=True)
             
             with open(file_path, 'w') as f:

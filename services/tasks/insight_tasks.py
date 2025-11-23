@@ -7,7 +7,6 @@ def create_insight_task(agent, evaluation_report_path):
     """
     Creates the task for generating insights from the evaluation report.
     """
-    # Define the output path for the new insights JSON
     insight_json_path = evaluation_report_path.replace("_report.json", "_insights.json")
 
     return Task(

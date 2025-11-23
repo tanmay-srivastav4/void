@@ -17,7 +17,6 @@ class AnswerEvaluationTool(BaseTool):
         and saves a report (report_path).
         """
         try:
-            # --- 1. Load Both JSON Files ---
             print(f"\n[EvaluationTool] Loading Answer Key: '{answer_key_path}'")
             with open(answer_key_path, 'r') as f:
                 key_data = json.load(f)
@@ -26,21 +25,19 @@ class AnswerEvaluationTool(BaseTool):
             with open(student_answers_path, 'r') as f:
                 student_data = json.load(f)
 
-            # --- 2. Create Fast-Lookup Dictionaries ---
             key_mcq = {item['question_number']: item['selected_answer'] for item in key_data.get('multiple_choice', [])}
             key_fib = {item['question_prompt']: item['written_answer'] for item in key_data.get('fill_in_the_blanks', [])}
             
             student_mcq = {item['question_number']: item['selected_answer'] for item in student_data.get('multiple_choice', [])}
             student_fib = {item['question_prompt']: item['written_answer'] for item in student_data.get('fill_in_the_blanks', [])}
 
-            # --- 3. Evaluate and Store Details ---
             total_questions = 0
             correct_answers = 0
             wrong_answers = 0
             unanswered = 0
             detailed_results: List[Dict[str, Any]] = []
 
-            # Evaluate Multiple Choice
+            # Evaluate mcq
             for q_num, correct_ans in key_mcq.items():
                 total_questions += 1
                 student_ans = student_mcq.get(q_num)
@@ -63,7 +60,7 @@ class AnswerEvaluationTool(BaseTool):
                     "status": status
                 })
 
-            # Evaluate Fill-in-the-Blanks
+            # Evaluate fill in the blanks
             for q_prompt, correct_ans in key_fib.items():
                 total_questions += 1
                 student_ans = student_fib.get(q_prompt)
@@ -72,7 +69,6 @@ class AnswerEvaluationTool(BaseTool):
                 if not student_ans:
                     unanswered += 1
                     status = "unanswered"
-                # Compare as case-insensitive strings
                 elif student_ans.strip().lower() == correct_ans.strip().lower():
                     correct_answers += 1
                     status = "correct"
@@ -87,11 +83,11 @@ class AnswerEvaluationTool(BaseTool):
                     "status": status
                 })
 
-            # --- 4. Calculate Final Metrics (Accuracy & Precision) ---
+            # Calculate score
             total_answered = total_questions - unanswered
-            # Accuracy: Correct answers out of all possible questions
+            # Accuracy
             accuracy = (correct_answers / total_questions) * 100 if total_questions > 0 else 0
-            # Precision: Correct answers out of the questions the student attempted
+            # Precision
             precision = (correct_answers / total_answered) * 100 if total_answered > 0 else 0
 
             final_report = {
@@ -106,7 +102,7 @@ class AnswerEvaluationTool(BaseTool):
                 "detailed_results": detailed_results
             }
 
-            # --- 5. Save Report to File ---
+            # save report
             os.makedirs(os.path.dirname(report_output_path), exist_ok=True)
             with open(report_output_path, 'w') as f:
                 json.dump(final_report, f, indent=4)

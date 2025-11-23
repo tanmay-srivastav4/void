@@ -6,7 +6,6 @@ def _get_output_path(input_path, suffix):
     """Helper to create a unique output path in the 'outputs' folder."""
     base_name = os.path.basename(input_path)
     file_name, _ = os.path.splitext(base_name)
-    # e.g., outputs/aligned_student_sheet_001_student.jpg
     return f"outputs/aligned_{file_name}_{suffix}.jpg"
 
 def create_alignment_task(agent, template_path, sheet_path, sheet_type='student'):
